@@ -1,0 +1,25 @@
+# SAMYAK OS live desktop: Ubuntu 24.04 LTS + KDE Plasma (Kubuntu metapackage)
+kubuntu-desktop
+# Installer ("Install SAMYAK OS" entry in the live session and on the ISO boot menu)
+calamares
+calamares-settings-ubuntu-common
+# Bootloader tools used by Calamares on UEFI and BIOS targets
+grub-efi-amd64
+grub-pc
+efibootmgr
+os-prober
+dosfstools
+mtools
+squashfs-tools
+# SAMYAK security and desktop integration
+libsecret-1-0
+gnome-keyring
+libnotify-bin
+xdg-utils
+libqt5svg5
+# Fonts and networking
+fonts-noto-core
+fonts-dejavu-core
+network-manager
+plasma-nm
+xdg-desktop-portal-kde

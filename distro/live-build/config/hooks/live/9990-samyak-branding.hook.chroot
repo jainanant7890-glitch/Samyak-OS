@@ -1,0 +1,16 @@
+#!/bin/sh
+# Refresh desktop caches after SAMYAK packages and branding are installed.
+set -e
+
+if command -v update-desktop-database >/dev/null 2>&1; then
+  update-desktop-database -q /usr/share/applications || true
+fi
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+  gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor || true
+fi
+
+# Keep live autologin active in the live image.
+chmod 0644 /etc/sddm.conf.d/00-samyak-live.conf 2>/dev/null || true
+chmod 0644 /etc/os-release /etc/issue /etc/lsb-release 2>/dev/null || true
+
+exit 0

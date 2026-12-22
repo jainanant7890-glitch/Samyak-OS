@@ -1,0 +1,15 @@
+[Unit]
+Description=SAMYAK OS intelligence layer (Orb and Board)
+Documentation=file:///usr/share/doc/samyak-session/README.Debian
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/samyak-orb --autostart
+Restart=on-failure
+RestartSec=3
+Environment=ELECTRON_OZONE_PLATFORM_HINT=auto
+
+[Install]
+WantedBy=graphical-session.target

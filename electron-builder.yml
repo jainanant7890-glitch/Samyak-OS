@@ -1,0 +1,49 @@
+# SAMYAK Desktop for Windows - companion build of SAMYAK.
+# Unsigned RC by default. Signing requires an existing certificate/HSM in CI secrets.
+appId: com.clecko.samyak.desktop
+productName: SAMYAK Desktop
+copyright: Copyright © 2026 CLECKO
+directories:
+  output: release/windows
+  buildResources: distro/branding
+files:
+  - out/**/*
+  - package.json
+  - distro/branding/samyak-icon.ico
+  - distro/branding/samyak-icon.png
+  - distro/branding/samyak-icon.svg
+extraResources:
+  - from: distro/branding
+    to: branding
+    filter:
+      - samyak-icon.ico
+      - samyak-icon.png
+      - samyak-icon.svg
+      - samyak-logo.svg
+asar: true
+npmRebuild: false
+publish: null
+win:
+  icon: distro/branding/samyak-icon.ico
+  executableName: SamyakDesktop
+  requestedExecutionLevel: asInvoker
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: SAMYAK Desktop
+  uninstallDisplayName: SAMYAK Desktop ${version}
+  artifactName: SAMYAK-Desktop-Setup-${version}-${arch}.${ext}
+  deleteAppDataOnUninstall: false
+portable:
+  artifactName: SAMYAK-Desktop-${version}-${arch}-portable.${ext}

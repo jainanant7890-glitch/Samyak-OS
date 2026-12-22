@@ -1,0 +1,11 @@
+{
+  "name": "@samyak/platform-linux",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SAMYAK Linux platform adapter: XDG paths, Secret Service, xdg-open",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

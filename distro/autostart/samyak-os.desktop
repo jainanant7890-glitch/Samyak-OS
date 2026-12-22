@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=SAMYAK OS
+Comment=Start the SAMYAK Orb and Board after login
+Exec=/usr/bin/samyak-orb --autostart
+Icon=samyak-os
+Terminal=false
+X-GNOME-Autostart-enabled=true
+OnlyShowIn=KDE;

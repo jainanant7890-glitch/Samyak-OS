@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=SAMYAK OS Live Session
+Comment=Try SAMYAK OS from this live session, or choose "Install SAMYAK OS" on the desktop
+Exec=notify-send --app-name="SAMYAK OS" --icon=samyak-os "SAMYAK OS by CLECKO" "You are in the live session. Try the Orb and Board, or double-click Install SAMYAK OS on the desktop."
+Icon=samyak-os
+Terminal=false
+OnlyShowIn=KDE;
+X-GNOME-Autostart-enabled=true

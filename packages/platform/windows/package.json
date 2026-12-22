@@ -1,0 +1,11 @@
+{
+  "name": "@samyak/platform-windows",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SAMYAK Windows platform adapter: app data layout, DPAPI secret policy, shell allowlist",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@samyak/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SAMYAK OS core intelligence layer: memory, index, approvals, undo, provider gateway",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./api-types": {
+      "types": "./dist/api-types.d.ts",
+      "default": "./dist/api-types.js"
+    }
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  }
+}

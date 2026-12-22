@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-label="SAMYAK OS wallpaper">
+  <defs>
+    <radialGradient id="bg" cx="18%" cy="8%" r="90%">
+      <stop offset="0%" stop-color="#1c2a5c"/>
+      <stop offset="42%" stop-color="#0c1330"/>
+      <stop offset="100%" stop-color="#050810"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="78%" cy="24%" r="50%">
+      <stop offset="0%" stop-color="#33d6c0" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#33d6c0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#e2e7ff"/>
+      <stop offset="36%" stop-color="#7c8cff"/>
+      <stop offset="72%" stop-color="#3a2c8f"/>
+      <stop offset="100%" stop-color="#0a1028"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c8cff"/>
+      <stop offset="100%" stop-color="#33d6c0"/>
+    </linearGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="36"/>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+  <g opacity="0.12" stroke="#9fb0ff" stroke-width="1">
+    <path d="M0 880 H1920 M0 940 H1920 M0 1000 H1920 M0 1060 H1920"/>
+    <path d="M240 760 V1080 M480 760 V1080 M720 760 V1080 M960 760 V1080 M1200 760 V1080 M1440 760 V1080 M1680 760 V1080"/>
+  </g>
+  <circle cx="1430" cy="330" r="240" fill="#5f6fff" opacity="0.25" filter="url(#soft)"/>
+  <ellipse cx="1430" cy="330" rx="420" ry="150" fill="none" stroke="url(#ring)" stroke-width="4" transform="rotate(-22 1430 330)" opacity="0.7"/>
+  <ellipse cx="1430" cy="330" rx="520" ry="190" fill="none" stroke="url(#ring)" stroke-width="2" transform="rotate(-22 1430 330)" opacity="0.35"/>
+  <circle cx="1430" cy="330" r="196" fill="url(#orb)"/>
+  <path d="M1530 244c-30-34-68-48-112-48-70 0-120 34-120 82 0 54 56 68 118 82 56 12 92 28 92 62 0 40-42 68-98 68-50 0-92-20-120-56" fill="none" stroke="#f4f7ff" stroke-width="24" stroke-linecap="round" opacity="0.9"/>
+  <circle cx="1810" cy="184" r="12" fill="#33d6c0"/>
+  <circle cx="1698" cy="486" r="7" fill="#b9c4ff"/>
+  <circle cx="1120" cy="160" r="5" fill="#b9c4ff"/>
+  <g transform="translate(116 132)">
+    <text font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="46" font-weight="700" letter-spacing="12" fill="#e8eefb">SAMYAK OS</text>
+    <text y="44" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="22" letter-spacing="7" fill="#93a4c4">BY CLECKO</text>
+  </g>
+  <text x="116" y="996" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="18" letter-spacing="3" fill="#62739a">LOCAL-FIRST INTELLIGENCE · LINUX</text>
+</svg>

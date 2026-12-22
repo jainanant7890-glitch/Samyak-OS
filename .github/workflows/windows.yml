@@ -1,0 +1,45 @@
+name: SAMYAK Desktop for Windows CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Tests
+        run: npm test
+      - name: Build app bundles
+        run: npm run build
+      - name: Windows smoke (Board, Orb overlay, IPC, tray, shortcut, milestone flow)
+        run: npm run smoke:windows
+      - name: Build unsigned x64 installer and portable exe
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npm run dist:win
+      - name: Generate SHA-256 checksums
+        run: npm run release:windows:hash
+      - name: Upload Windows artifacts (unsigned RC)
+        uses: actions/upload-artifact@v4
+        with:
+          name: samyak-desktop-windows-x64-unsigned-rc
+          path: |
+            release/windows/*.exe
+            release/windows/*.blockmap
+            release/windows/SHA256SUMS-windows.txt
+            release/windows/latest*.yml
+      # Optional signing (not enabled in this repository):
+      # Provide CSC_LINK and CSC_KEY_PASSWORD as encrypted repository secrets, or a
+      # custom sign hook for an HSM. Do not commit certificates. Without secrets the
+      # artifacts are unsigned RC and must be labeled that way.

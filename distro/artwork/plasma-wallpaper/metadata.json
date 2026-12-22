@@ -1,0 +1,10 @@
+{
+  "KPlugin": {
+    "Authors": [{ "Name": "CLECKO" }],
+    "Description": "SAMYAK OS by CLECKO default wallpaper",
+    "Id": "Samyak",
+    "License": "MIT",
+    "Name": "Samyak"
+  },
+  "X-KDE-PluginInfo-Name": "Samyak"
+}

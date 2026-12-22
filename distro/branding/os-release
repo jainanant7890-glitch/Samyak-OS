@@ -1,0 +1,12 @@
+NAME="SAMYAK OS"
+VERSION="0.1.0 (Release Candidate)"
+ID=samyak
+ID_LIKE=ubuntu
+PRETTY_NAME="SAMYAK OS by CLECKO 0.1.0"
+VERSION_ID="0.1.0"
+VERSION_CODENAME=samyak
+UBUNTU_CODENAME=noble
+HOME_URL="https://samyak.example.invalid/"
+SUPPORT_URL="https://samyak.example.invalid/support"
+BUG_REPORT_URL="https://samyak.example.invalid/issues"
+PRIVACY_POLICY_URL="https://samyak.example.invalid/privacy"

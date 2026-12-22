@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=SAMYAK Board
+GenericName=Local AI Board
+Comment=Approvals, Second Brain, typed memory, and activity for SAMYAK OS
+Exec=/usr/bin/samyak-board %U
+Icon=samyak-os
+Terminal=false
+Categories=Utility;Office;
+StartupNotify=true
+StartupWMClass=SAMYAK OS

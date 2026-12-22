@@ -1,0 +1,73 @@
+name: SAMYAK OS CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check-and-build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies (skip Electron binary for checks)
+        run: ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Tests
+        run: npm test
+      - name: Build app bundles
+        run: npm run build
+      - name: Check Linux packaging tools
+        run: bash scripts/build-debs.sh --check
+      - name: Build .deb packages
+        run: bash scripts/build-debs.sh
+      - name: Upload .deb artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: samyak-os-debs-unsigned
+          path: release/debs/
+
+  xvfb-smoke:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies and Electron binary
+        run: npm ci
+      - name: Install Xvfb and runtime libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libnss3 libgtk-3-0t64 libasound2t64 libgbm1 libsecret-1-0 libnotify4 xdg-utils
+      - name: Build and smoke test under Xvfb
+        run: |
+          npm run build
+          SMOKE_NO_SANDBOX=1 bash scripts/smoke-xvfb.sh
+
+  iso:
+    runs-on: ubuntu-24.04
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install ISO build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y live-build debootstrap xorriso squashfs-tools dpkg-dev apt-utils isolinux syslinux-common grub-pc-bin grub-efi-amd64-bin mtools dosfstools
+      - name: Build unsigned ISO candidate
+        run: sudo -E bash scripts/build-iso.sh
+      - name: Upload ISO candidate (unsigned, untested in VM by CI)
+        uses: actions/upload-artifact@v4
+        with:
+          name: samyak-os-iso-unsigned-candidate
+          path: release/iso/

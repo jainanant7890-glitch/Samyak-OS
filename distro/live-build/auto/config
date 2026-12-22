@@ -1,0 +1,23 @@
+#!/bin/sh
+# live-build configuration for SAMYAK OS by CLECKO 0.1.0
+# Base: Ubuntu 24.04 LTS (noble) amd64 + KDE Plasma (Kubuntu desktop metapackage).
+set -e
+
+lb config noauto \
+  --mode ubuntu \
+  --distribution noble \
+  --architectures amd64 \
+  --linux-flavours generic \
+  --binary-images iso-hybrid \
+  --archive-areas "main restricted universe multiverse" \
+  --updates true \
+  --security true \
+  --apt-recommends true \
+  --debian-installer none \
+  --memtest none \
+  --bootappend-live "boot=live components quiet splash username=samyak hostname=samyak-os locales=en_US.UTF-8 keyboard-layouts=us" \
+  --iso-application "SAMYAK OS by CLECKO" \
+  --iso-preparer "CLECKO" \
+  --iso-publisher "CLECKO" \
+  --iso-volume "SAMYAK_OS_0_1_0" \
+  --linux-packages "linux-image linux-headers"

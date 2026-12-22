@@ -1,0 +1,22 @@
+#!/bin/sh
+# Brand the live-build boot menu entries.
+set -e
+
+for dir in . binary; do
+  for file in \
+    "$dir/isolinux/live.cfg" \
+    "$dir/isolinux/menu.cfg" \
+    "$dir/isolinux/isolinux.cfg" \
+    "$dir/boot/grub/grub.cfg" \
+    "$dir/grub/grub.cfg"; do
+    if [ -f "$file" ]; then
+      sed -i \
+        -e 's/Live system (amd64 fail-safe)/SAMYAK OS (safe graphics)/g' \
+        -e 's/Live system (amd64)/Try or Install SAMYAK OS/g' \
+        -e 's/Live system/SAMYAK OS/g' \
+        "$file"
+    fi
+  done
+done
+
+exit 0

@@ -1,0 +1,29 @@
+---
+componentName: samyak
+
+strings:
+  productName: "SAMYAK OS by CLECKO"
+  shortProductName: "SAMYAK OS"
+  version: "0.1.0"
+  shortVersion: "0.1.0"
+  versionedName: "SAMYAK OS by CLECKO 0.1.0"
+  bootloaderEntryName: "SAMYAK OS"
+  productUrl: "https://samyak.example.invalid/"
+  supportUrl: "https://samyak.example.invalid/support"
+  releaseNotesUrl: "https://samyak.example.invalid/releases/0.1.0"
+
+images:
+  productLogo: "samyak-logo.svg"
+  productIcon: "samyak-icon.svg"
+  productWelcome: "samyak-welcome.svg"
+
+style:
+  sidebarBackground: "#070b16"
+  sidebarText: "#e8eefb"
+  sidebarTextSelect: "#7c8cff"
+  sidebarTextHighlight: "#33d6c0"
+  windowBackground: "#0d1426"
+  windowText: "#e8eefb"
+
+slideshow:
+  enabled: false

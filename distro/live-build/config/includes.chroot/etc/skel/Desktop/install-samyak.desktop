@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Install SAMYAK OS
+Comment=Install SAMYAK OS by CLECKO to this computer
+Exec=sudo -E calamares
+Icon=samyak-os
+Terminal=false
+Categories=System;
+StartupNotify=true

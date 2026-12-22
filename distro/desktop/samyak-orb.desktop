@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=SAMYAK Orb
+GenericName=AI Command Capsule
+Comment=Ask SAMYAK or run approved document workflows
+Exec=/usr/bin/samyak-orb %U
+Icon=samyak-os
+Terminal=false
+Categories=Utility;
+StartupNotify=true
+StartupWMClass=SAMYAK OS
