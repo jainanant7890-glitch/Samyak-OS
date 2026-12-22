@@ -199,6 +199,7 @@ SAMYAK OS session integration
   (gnome-keyring/libsecret) or KWallet. The insecure basic_text backend is
   refused.
 EOF
+mkdir -p "$SESSION/DEBIAN"
 cat > "$SESSION/DEBIAN/postinst" <<'EOF'
 #!/bin/sh
 set -e
@@ -207,7 +208,6 @@ if command -v systemctl >/dev/null 2>&1; then
 fi
 exit 0
 EOF
-mkdir -p "$SESSION/DEBIAN"
 chmod 0755 "$SESSION/DEBIAN/postinst"
 printf '%s\n' /etc/os-release /etc/lsb-release /etc/issue /etc/xdg/autostart/samyak-os.desktop > "$SESSION/DEBIAN/conffiles"
 write_control "$SESSION" "samyak-session" "$ARCH" \

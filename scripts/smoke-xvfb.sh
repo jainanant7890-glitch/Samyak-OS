@@ -24,7 +24,7 @@ fi
 ELECTRON_BIN="node_modules/electron/dist/electron"
 if [ ! -x "$ELECTRON_BIN" ]; then
   echo "Electron binary is missing at $ELECTRON_BIN."
-  echo "Run: npm rebuild electron   (or reinstall without ELECTRON_SKIP_BINARY_DOWNLOAD=1)"
+  echo "Run: node node_modules/electron/install.js"
   exit 2
 fi
 
